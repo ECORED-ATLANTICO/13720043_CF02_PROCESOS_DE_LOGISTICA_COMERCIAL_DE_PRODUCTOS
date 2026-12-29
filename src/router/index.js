@@ -14,6 +14,10 @@ const router = createRouter({
       component: Inicio,
     },
     {
+      path: '/contenidos',
+      redirect: { name: 'inicio', hash: '#contenidos' },
+    },
+    {
       path: '/introduccion',
       name: 'introduccion',
       component: () =>
@@ -93,44 +97,110 @@ const router = createRouter({
     }
     if (to.hash) {
       const HEADER_OFFSET = 100
+      const targetHash = to.hash
 
       return new Promise((resolve) => {
-        let timer = null
-        const performScroll = () => {
-          cleanup()
+        let userInteracted = false
+        let rafId = null
+        let finishTimer = null
+        let observer = null
+        const imgListeners = []
 
-          let targetEl = null
+        const findTarget = () => {
           try {
-            targetEl = document.querySelector(to.hash)
+            return document.querySelector(targetHash)
           } catch {
-            targetEl = document.getElementById(to.hash.replace('#', ''))
+            return document.getElementById(targetHash.replace('#', ''))
           }
+        }
 
-          if (!targetEl) {
-            return resolve({ top: 0 })
-          }
-
+        const scrollToTarget = (behavior = 'auto') => {
+          if (userInteracted) return false
+          const targetEl = findTarget()
+          if (!targetEl) return false
           const top =
             targetEl.getBoundingClientRect().top +
             window.scrollY -
             HEADER_OFFSET
-          resolve({ top, behavior: 'smooth' })
+          window.scrollTo({ top: Math.max(0, top), behavior })
+          return true
         }
 
         const cleanup = () => {
-          if (observer) observer.disconnect()
-          if (timer) clearTimeout(timer)
+          if (observer) {
+            observer.disconnect()
+            observer = null
+          }
+          if (rafId) {
+            cancelAnimationFrame(rafId)
+            rafId = null
+          }
+          if (finishTimer) {
+            clearTimeout(finishTimer)
+            finishTimer = null
+          }
+          window.removeEventListener('wheel', onUserInteract)
+          window.removeEventListener('touchstart', onUserInteract)
+          window.removeEventListener('keydown', onUserInteract)
+          imgListeners.forEach(([img, fn]) => {
+            img.removeEventListener('load', fn)
+            img.removeEventListener('error', fn)
+          })
+          imgListeners.length = 0
         }
 
-        const observer = new ResizeObserver(() => {
-          if (timer) clearTimeout(timer)
-          timer = setTimeout(performScroll, 60)
-        })
-        observer.observe(document.body)
-        setTimeout(() => {
+        const onUserInteract = () => {
+          userInteracted = true
           cleanup()
-          performScroll()
-        }, 500)
+        }
+
+        const scheduleAdjust = () => {
+          if (userInteracted) return
+          if (rafId) cancelAnimationFrame(rafId)
+          rafId = requestAnimationFrame(() => {
+            scrollToTarget('auto')
+          })
+        }
+
+        window.addEventListener('wheel', onUserInteract, { passive: true })
+        window.addEventListener('touchstart', onUserInteract, { passive: true })
+        window.addEventListener('keydown', onUserInteract, { passive: true })
+
+        const startTracking = () => {
+          scrollToTarget('auto')
+          const imgs = document.querySelectorAll('.curso-main-container img')
+          imgs.forEach((img) => {
+            if (!img.complete) {
+              const fn = () => scheduleAdjust()
+              img.addEventListener('load', fn, { once: true })
+              img.addEventListener('error', fn, { once: true })
+              imgListeners.push([img, fn])
+            }
+          })
+
+          observer = new ResizeObserver(() => {
+            scheduleAdjust()
+          })
+          observer.observe(document.body)
+
+          finishTimer = setTimeout(() => {
+            scrollToTarget('auto')
+            cleanup()
+          }, 1500)
+
+          resolve(false)
+        }
+
+        let attempts = 0
+        const waitForTarget = () => {
+          if (findTarget() || attempts >= 20) {
+            startTracking()
+          } else {
+            attempts += 1
+            setTimeout(waitForTarget, 50)
+          }
+        }
+        waitForTarget()
       })
     }
     return { top: 0 }

@@ -63,7 +63,7 @@
             .col-lg.order-2
               p.mb-0(data-aos="fade-right") Los métodos de programación son las formas utilizadas para organizar las actividades de despacho según criterios operativos previamente establecidos. Su selección depende del volumen de pedidos, la capacidad disponible y las condiciones de distribución.
 
-    p.mb-4 A continuación, se presenta una tabla en donde se detalla los métodos de programación del despacho de mercancías más utilizados y su aplicación logística:
+    p.mb-4 A continuación, se presenta una tabla en donde se detallan los métodos de programación del despacho de mercancías más utilizados y su aplicación logística:
 
     .row.mb-5.justify-content-center.align-items-center
       .col-lg-12

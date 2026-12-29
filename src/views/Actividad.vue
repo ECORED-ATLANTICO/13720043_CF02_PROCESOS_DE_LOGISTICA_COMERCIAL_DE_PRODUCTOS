@@ -99,23 +99,26 @@ export default {
         {
           id: 3,
           texto:
-            '¿Qué aspecto debe considerarse prioritariamente al programar un despacho de mercancías?',
+            '¿Qué aspectos deben considerarse prioritariamente al programar un despacho de mercancías?',
           imagen: '@/assets/actividad/imagen3.png',
           barajarRespuestas: true,
           opciones: [
             {
               id: 'a',
-              texto: 'El diseño del logotipo empresarial.',
+              texto:
+                'El diseño del logotipo, la tipografía corporativa y los colores institucionales.',
               esCorrecta: false,
             },
             {
               id: 'b',
-              texto: 'El color del embalaje.',
+              texto:
+                'El color del embalaje, el tamaño de las etiquetas promocionales y los avisos publicitarios.',
               esCorrecta: false,
             },
             {
               id: 'c',
-              texto: 'La distribución del mobiliario administrativo.',
+              texto:
+                'La distribución del mobiliario administrativo, la decoración de oficinas y los horarios de cafetería.',
               esCorrecta: false,
             },
             {

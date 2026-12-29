@@ -343,7 +343,7 @@ export default {
     },
     {
       referencia:
-        'Chopra, S., & Meindl, P. (2008). Administración de la cadena de suministro: estrategia, planeación y operación (3.ª ed.). Pearson Educación.',
+      'Chopra, S., & Meindl, P. (2013). Administración de la cadena de suministro: estrategia, planeación y operación (5.ª ed.). Pearson Educación.',
       link: 'https://gc.scalahed.com/recursos/files/r161r/w24567w/Sunil_Chopral.pdf',
     },
     {
@@ -353,12 +353,12 @@ export default {
     {
       referencia:
         'Consejo Colombiano de Seguridad. (2022). Manual de buenas prácticas logísticas.',
-      link: 'https://ccs.org.co/',
+      link: '',
     },
     {
       referencia:
         'Servicio Nacional de Aprendizaje (SENA). (2024). Materiales de formación: Gestión logística y despacho de mercancías.',
-      link: 'https://www.sena.edu.co/',
+      link: 'https://biblioteca.sena.edu.co/',
     },
     {
       referencia:

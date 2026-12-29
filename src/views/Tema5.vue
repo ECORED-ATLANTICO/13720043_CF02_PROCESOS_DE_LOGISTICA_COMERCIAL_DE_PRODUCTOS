@@ -36,7 +36,7 @@
             .col-lg-auto.order-1
               img.d-none.d-lg-flex(src="@/assets/curso/tema5/img03.svg", style="max-width: 150px").mx-auto
             .col-lg.order-2
-              p.mb-0 Este proceso permite consultar el estado de los pedidos, identificar retrasos y registrar novedades que puedan afectar la distribución de mercancías. Para realizar el seguimiento, las organizaciones utilizan registros operativos, sistemas de información logística, plataformas de gestión del transporte y herramientas de geolocalización que facilitan la actualización de los datos.
+              p.mb-0 Este proceso permite consultar el estado de los pedidos, identificar retrasos y registrar novedades que puedan afectar la distribución de mercancías. Para realizar el seguimiento, las organizaciones utilizan registros operativos, sistemas de información logística, plataformas de gestión del transporte (TMS, por sus siglas en inglés, <em>Transportation Management System</em>) y herramientas de geolocalización que facilitan la actualización de los datos.
 
         p.mb-0 La información recopilada permite evaluar el cumplimiento de las actividades programadas y tomar decisiones oportunas ante situaciones que afecten el despacho.
 
@@ -162,24 +162,30 @@
           table
             thead
               tr
-                th(style="width: 30%") Aspecto
-                th Acciones correctivas
+                th(style="width: 24%") Aspecto
+                th(style="width: 38%") Acciones correctivas
+                th(style="width: 38%") Acciones preventivas
             tbody
               tr
                 td Finalidad
                 td Eliminar las causas de problemas identificados.
+                td Controlar riesgos potenciales para evitar que ocurran fallas o incumplimientos.
               tr
                 td Momento de aplicación
                 td Después de identificar una no conformidad.
+                td Antes de que se presente una no conformidad o desviación.
               tr
                 td Situación logística
                 td Errores recurrentes en las cantidades despachadas.
+                td Incremento proyectado en el volumen de pedidos con riesgo de errores de alistamiento.
               tr
                 td Ejemplo de acción
                 td Analizar la causa de los errores y modificar el procedimiento de verificación.
+                td Capacitar al personal e implementar controles periódicos previos al despacho.
               tr
                 td Resultado esperado
                 td Evitar la repetición de la no conformidad.
+                td Prevenir la ocurrencia de fallas y asegurar el cumplimiento de la operación.
 
 
     .row.mb-lg-3.mb-4.justify-content-center.align-items-center
@@ -284,8 +290,7 @@
         :style="{'background-image': `url(${require_src('@/assets/curso/tema5/img15.png')})`}"
       )
       .bloque-texto-g__texto.p-4
-        p.mb-0 La mejora continua consiste en evaluar periódicamente los procesos para identificar oportunidades de optimización e implementar acciones que contribuyan al cumplimiento de los objetivos organizacionales.
-        p.mb-0 En el despacho de mercancías, este enfoque requiere analizar los resultados de los indicadores, gestionar las novedades y fortalecer los procedimientos técnicos.
+        p.mb-0 La mejora continua consiste en evaluar periódicamente los procesos para identificar oportunidades de optimización e implementar acciones que contribuyan al cumplimiento de los objetivos organizacionales. En el despacho de mercancías, este enfoque requiere analizar los resultados de los indicadores, gestionar las novedades y fortalecer los procedimientos técnicos.
 
     p.mb-4 Entre las principales buenas prácticas se encuentran:
 
@@ -369,7 +374,7 @@
             .col-lg-6.order-1.order-md-1.order-lg-1.p-4.p-lg-4
               p(data-aos="fade-left").mb-4 Para consolidar los conocimientos sobre los procedimientos de verificación, el seguimiento de indicadores y la mejora continua, se invita a consultar el pódcast:
               TarjetaAudio.color-acento-contenido.bg-color-white.mb-0(
-                texto="Verificación y control del despacho de mercancías."
+                texto="Verificación y control del despacho de mercancías"
                 tiempo
                 :audio="require_src('@/assets/curso/podcast/podcast2.mp3')"
               )

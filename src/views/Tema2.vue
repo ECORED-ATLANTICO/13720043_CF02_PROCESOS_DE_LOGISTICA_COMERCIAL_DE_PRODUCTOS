@@ -280,7 +280,7 @@
         .tarjeta.bg-fondo-21.p-3.p-md-4.mb-5
           .row.justify-content-around.align-items-center.p-2
             .col-12.col-md-12.col-lg-7.col-xl-8.mb-3.mb-md-2.order-2.order-md-1.order-lg-2
-              h4.mb-2 Lectura sugerida. Tic’s aplicadas a la logística
+              h4.mb-2 Lectura sugerida. TIC aplicadas a la logística
               p.mb-0 Para ampliar los conocimientos sobre las herramientas tecnológicas que apoyan los procesos organizacionales, se recomienda consultar el siguiente documento como material complementario.
             .col-12.col-md-auto.text-start.text-md-start.text-lg-center.order-3.order-md-2.order-lg-3
               a.boton.color-acento-botones(:href="'http://virtualnet2.umb.edu.co/virtualnet/archivos/open.php/133/modulo2/pdf/tecinfcom.pdf'" target="_blank")
@@ -298,13 +298,12 @@
               figure
                 img(src="@/assets/curso/tema4/img11.png", data-aos="fade-right").mx-auto.w-md-75-img
             .col-lg-6.order-1.order-md-1.order-lg-1.p-4.p-lg-4
-              p(data-aos="fade-left").mb-4 Para complementar los contenidos de los capítulos 1 y 2, se invita a consultar el pódcast:
-              TarjetaAudio.color-acento-contenido.bg-color-white.mb-3(
+              p(data-aos="fade-left").mb-4 Para complementar los contenidos de los capítulos 1 y 2, se invita a consultar el pódcast «Proveedores y recursos para un despacho eficiente», que profundiza en la importancia de coordinar el abastecimiento y los recursos necesarios para desarrollar las operaciones logísticas.
+              TarjetaAudio.color-acento-contenido.bg-color-white.mb-0(
                 texto="Proveedores y recursos para un despacho eficiente"
                 tiempo
                 :audio="require_src('@/assets/curso/podcast/podcast1.mp3')"
               )
-              p.mb-0 Que profundiza en la importancia de coordinar el abastecimiento y los recursos necesarios para desarrollar las operaciones logísticas.
 
 
 </template>
